@@ -1,0 +1,26 @@
+{
+  "name": "正常营业咖啡店",
+  "short_name": "正常营业",
+  "description": "一家清晨五点半开门的街角咖啡店。做咖啡、交房租，50 天后房东奶奶要来收一大笔钱——店里还会来一些不太寻常的客人。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a120e",
+  "theme_color": "#1a120e",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

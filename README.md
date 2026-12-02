@@ -2,7 +2,7 @@
 
 一个在手机浏览器里玩的小咖啡店游戏：清晨五点半开门，给客人做咖啡，按周交房租，50 天后房东奶奶要来收一大笔钱。店里会陆续来一些不太寻常的客人，它们最后会变成店里的可爱店员。
 
-当前版本：**v3.1**　·　在线玩：https://johnik3.github.io/normal-cafe/
+当前版本：**v3.2**　·　在线玩：https://johnik3.github.io/normal-cafe/
 
 | 清晨开门 | 早高峰 | 每周合影 |
 |---|---|---|
@@ -22,18 +22,18 @@
 
 ## 运行
 
-整个游戏就是一个文件 `index.html`，不需要安装或构建：
+核心游戏全部在 `index.html` 中，不需要安装或构建；搭配 `manifest.json` 和 `sw.js` 支持添加到主屏幕（PWA）与离线游玩：
 
-- 直接用浏览器打开 `index.html`；
-- 或者在仓库的 Settings → Pages 里，把 `main` 分支的根目录设为来源，用手机打开生成的网址。
+- 直接用浏览器打开 `index.html`（手机与 Mac / iPad 宽屏都会自动居中适配）；
+- 或者在仓库的 Settings → Pages 里，把 `main` 分支的根目录设为来源，通过 HTTPS 打开即可自动启用离线缓存与 PWA。
 
-进度存在浏览器本地（localStorage）。右上角的菜单按钮可以开关音乐、音效、震动，选择画质，看图鉴和相册，或者重新开始；营业时打开菜单会暂停。
+进度存在浏览器本地（`localStorage`）。右上角的菜单按钮可以独立开关音乐、音效、震动，选择画质，查看杯子图鉴与每周合影（支持分页、放大预览和导出高清拍立得 PNG），导出/导入 `CAFE1:` 存档码跨设备迁移进度，或者重新开始；营业时打开菜单会暂停计时与渲染以省电。
 
 开发者面板默认隐藏，在网址后面加 `?dev`（比如 `index.html?dev`）就会出现 DEV 按钮，可以直接跳到各个节点。
 
 ## 画质
 
-v3.0 的画面有水粉笔触、光影和纸纹，比以前吃性能。画质有三档：
+v3.0 起画面加入了水粉笔触、光影和纸纹。画质有三档：
 
 - **自动**（默认）：营业时如果连续 3 秒低于 40 帧，就降一档。
 - **高**：始终全部特效。
@@ -43,6 +43,10 @@ v3.0 的画面有水粉笔触、光影和纸纹，比以前吃性能。画质有
 
 ```
 index.html          游戏本体（HTML5 Canvas + 原生 JS + Web Audio 合成音）
+manifest.json       PWA 应用清单（standalone + 竖屏）
+sw.js               Service Worker 离线缓存（HTML network-first，静态资源 cache-first）
+icon.png            主屏幕图标（180×180）
+icon-512.png        PWA 高清图标（512×512）
 docs/design.md      当前设计说明
 docs/screenshots/   截图
 tests/              Playwright 自动测试脚本（见 tests/README.md）
@@ -51,8 +55,9 @@ CHANGELOG.md        版本记录
 
 ## 测试
 
-见 [tests/README.md](tests/README.md)。v3.0 发布前跑过：
+见 [tests/README.md](tests/README.md)。v3.2 发布前跑过：
 
+- `verify_v32.py`：音频独立开关与雨声、和弦同步音效、暂停冻结与省电、PWA/SW、存档码导入导出、Mac/iPad 宽屏适配、相册分页放大与 PNG 导出；
 - 三种玩家水平的 50 天完整模拟；
 - 第 1、5、20 天的教学；
 - 全部 DEV 跳转节点；
